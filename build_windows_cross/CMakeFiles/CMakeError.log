@@ -1,0 +1,64 @@
+Performing C SOURCE FILE Test CMAKE_HAVE_LIBC_PTHREAD failed with the following output:
+Change Dir: /home/samuelburt/Documents/GitHub/Replacer/build_windows_cross/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_c5adb/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_c5adb.dir/build.make CMakeFiles/cmTC_c5adb.dir/build
+gmake[1]: Entering directory '/home/samuelburt/Documents/GitHub/Replacer/build_windows_cross/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_c5adb.dir/src.c.obj
+/usr/bin/x86_64-w64-mingw32-gcc -DCMAKE_HAVE_LIBC_PTHREAD   -o CMakeFiles/cmTC_c5adb.dir/src.c.obj -c /home/samuelburt/Documents/GitHub/Replacer/build_windows_cross/CMakeFiles/CMakeTmp/src.c
+Linking C executable cmTC_c5adb.exe
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_c5adb.dir/link.txt --verbose=1
+/usr/bin/cmake -E rm -f CMakeFiles/cmTC_c5adb.dir/objects.a
+/usr/bin/x86_64-w64-mingw32-ar qc CMakeFiles/cmTC_c5adb.dir/objects.a @CMakeFiles/cmTC_c5adb.dir/objects1.rsp
+/usr/bin/x86_64-w64-mingw32-gcc -static-libgcc -static-libstdc++  -Wl,--whole-archive CMakeFiles/cmTC_c5adb.dir/objects.a -Wl,--no-whole-archive -o cmTC_c5adb.exe -Wl,--out-implib,libcmTC_c5adb.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles/cmTC_c5adb.dir/linklibs.rsp
+/usr/bin/x86_64-w64-mingw32-ld: CMakeFiles/cmTC_c5adb.dir/objects.a(src.c.obj):src.c:(.text+0x35): undefined reference to `pthread_create'
+/usr/bin/x86_64-w64-mingw32-ld: CMakeFiles/cmTC_c5adb.dir/objects.a(src.c.obj):src.c:(.text+0x41): undefined reference to `pthread_detach'
+/usr/bin/x86_64-w64-mingw32-ld: CMakeFiles/cmTC_c5adb.dir/objects.a(src.c.obj):src.c:(.text+0x4d): undefined reference to `pthread_cancel'
+/usr/bin/x86_64-w64-mingw32-ld: CMakeFiles/cmTC_c5adb.dir/objects.a(src.c.obj):src.c:(.text+0x5e): undefined reference to `pthread_join'
+/usr/bin/x86_64-w64-mingw32-ld: CMakeFiles/cmTC_c5adb.dir/objects.a(src.c.obj):src.c:(.text+0x68): undefined reference to `pthread_exit'
+collect2: error: ld returned 1 exit status
+gmake[1]: *** [CMakeFiles/cmTC_c5adb.dir/build.make:101: cmTC_c5adb.exe] Error 1
+gmake[1]: Leaving directory '/home/samuelburt/Documents/GitHub/Replacer/build_windows_cross/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_c5adb/fast] Error 2
+
+
+Source file was:
+#include <pthread.h>
+
+static void* test_func(void* data)
+{
+  return data;
+}
+
+int main(void)
+{
+  pthread_t thread;
+  pthread_create(&thread, NULL, test_func, NULL);
+  pthread_detach(thread);
+  pthread_cancel(thread);
+  pthread_join(thread, NULL);
+  pthread_atfork(NULL, NULL, NULL);
+  pthread_exit(NULL);
+
+  return 0;
+}
+
+Determining if the function pthread_create exists in the pthreads failed with the following output:
+Change Dir: /home/samuelburt/Documents/GitHub/Replacer/build_windows_cross/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_217bd/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_217bd.dir/build.make CMakeFiles/cmTC_217bd.dir/build
+gmake[1]: Entering directory '/home/samuelburt/Documents/GitHub/Replacer/build_windows_cross/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_217bd.dir/CheckFunctionExists.c.obj
+/usr/bin/x86_64-w64-mingw32-gcc   -DCHECK_FUNCTION_EXISTS=pthread_create -o CMakeFiles/cmTC_217bd.dir/CheckFunctionExists.c.obj -c /usr/share/cmake-3.22/Modules/CheckFunctionExists.c
+Linking C executable cmTC_217bd.exe
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_217bd.dir/link.txt --verbose=1
+/usr/bin/cmake -E rm -f CMakeFiles/cmTC_217bd.dir/objects.a
+/usr/bin/x86_64-w64-mingw32-ar qc CMakeFiles/cmTC_217bd.dir/objects.a @CMakeFiles/cmTC_217bd.dir/objects1.rsp
+/usr/bin/x86_64-w64-mingw32-gcc  -DCHECK_FUNCTION_EXISTS=pthread_create -static-libgcc -static-libstdc++  -Wl,--whole-archive CMakeFiles/cmTC_217bd.dir/objects.a -Wl,--no-whole-archive -o cmTC_217bd.exe -Wl,--out-implib,libcmTC_217bd.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles/cmTC_217bd.dir/linklibs.rsp
+/usr/bin/x86_64-w64-mingw32-ld: cannot find -lpthreads: No such file or directory
+collect2: error: ld returned 1 exit status
+gmake[1]: *** [CMakeFiles/cmTC_217bd.dir/build.make:101: cmTC_217bd.exe] Error 1
+gmake[1]: Leaving directory '/home/samuelburt/Documents/GitHub/Replacer/build_windows_cross/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_217bd/fast] Error 2
+
+
+

@@ -1,0 +1,7 @@
+/home/samuelburt/Documents/GitHub/Replacer/build_windows_cross/CMakeFiles/pffft.dir
+/home/samuelburt/Documents/GitHub/Replacer/build_windows_cross/CMakeFiles/replacer_core.dir
+/home/samuelburt/Documents/GitHub/Replacer/build_windows_cross/CMakeFiles/replacer_cli.dir
+/home/samuelburt/Documents/GitHub/Replacer/build_windows_cross/CMakeFiles/replacer_tests.dir
+/home/samuelburt/Documents/GitHub/Replacer/build_windows_cross/CMakeFiles/test.dir
+/home/samuelburt/Documents/GitHub/Replacer/build_windows_cross/CMakeFiles/edit_cache.dir
+/home/samuelburt/Documents/GitHub/Replacer/build_windows_cross/CMakeFiles/rebuild_cache.dir

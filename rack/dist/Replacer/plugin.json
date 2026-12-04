@@ -1,0 +1,22 @@
+{
+  "slug": "Replacer",
+  "name": "Replacer",
+  "version": "2.0.0",
+  "license": "GPL-3.0-or-later",
+  "brand": "Replacer",
+  "author": "Replacer contributors",
+  "authorEmail": "",
+  "authorUrl": "",
+  "pluginUrl": "",
+  "manualUrl": "",
+  "sourceUrl": "",
+  "changelogUrl": "",
+  "modules": [
+    {
+      "slug": "Replacer",
+      "name": "conCAT",
+      "description": "Replaces live input with the closest-sounding events from banks of your own sound files (concatenative synthesis).",
+      "tags": ["Sampler", "Effect", "Granular"]
+    }
+  ]
+}

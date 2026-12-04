@@ -1,0 +1,92 @@
+[
+{
+  "directory": "/home/samuelburt/Documents/GitHub/Replacer/build_windows_cross",
+  "command": "/usr/bin/x86_64-w64-mingw32-gcc  @CMakeFiles/pffft.dir/includes_C.rsp -O3 -DNDEBUG -w -o CMakeFiles/pffft.dir/third_party/pffft/src/pffft.c.obj -c /home/samuelburt/Documents/GitHub/Replacer/third_party/pffft/src/pffft.c",
+  "file": "/home/samuelburt/Documents/GitHub/Replacer/third_party/pffft/src/pffft.c"
+},
+{
+  "directory": "/home/samuelburt/Documents/GitHub/Replacer/build_windows_cross",
+  "command": "/usr/bin/x86_64-w64-mingw32-gcc  @CMakeFiles/pffft.dir/includes_C.rsp -O3 -DNDEBUG -w -o CMakeFiles/pffft.dir/third_party/pffft/src/pffft_common.c.obj -c /home/samuelburt/Documents/GitHub/Replacer/third_party/pffft/src/pffft_common.c",
+  "file": "/home/samuelburt/Documents/GitHub/Replacer/third_party/pffft/src/pffft_common.c"
+},
+{
+  "directory": "/home/samuelburt/Documents/GitHub/Replacer/build_windows_cross",
+  "command": "/usr/bin/x86_64-w64-mingw32-g++  @CMakeFiles/replacer_core.dir/includes_CXX.rsp -std=c++17 -static-libgcc -static-libstdc++ -O3 -DNDEBUG -Wall -Wextra -std=gnu++17 -o CMakeFiles/replacer_core.dir/core/src/Decode.cpp.obj -c /home/samuelburt/Documents/GitHub/Replacer/core/src/Decode.cpp",
+  "file": "/home/samuelburt/Documents/GitHub/Replacer/core/src/Decode.cpp"
+},
+{
+  "directory": "/home/samuelburt/Documents/GitHub/Replacer/build_windows_cross",
+  "command": "/usr/bin/x86_64-w64-mingw32-g++  @CMakeFiles/replacer_core.dir/includes_CXX.rsp -std=c++17 -static-libgcc -static-libstdc++ -O3 -DNDEBUG -Wall -Wextra -std=gnu++17 -o CMakeFiles/replacer_core.dir/core/src/Resample.cpp.obj -c /home/samuelburt/Documents/GitHub/Replacer/core/src/Resample.cpp",
+  "file": "/home/samuelburt/Documents/GitHub/Replacer/core/src/Resample.cpp"
+},
+{
+  "directory": "/home/samuelburt/Documents/GitHub/Replacer/build_windows_cross",
+  "command": "/usr/bin/x86_64-w64-mingw32-g++  @CMakeFiles/replacer_core.dir/includes_CXX.rsp -std=c++17 -static-libgcc -static-libstdc++ -O3 -DNDEBUG -Wall -Wextra -std=gnu++17 -o CMakeFiles/replacer_core.dir/core/src/Features.cpp.obj -c /home/samuelburt/Documents/GitHub/Replacer/core/src/Features.cpp",
+  "file": "/home/samuelburt/Documents/GitHub/Replacer/core/src/Features.cpp"
+},
+{
+  "directory": "/home/samuelburt/Documents/GitHub/Replacer/build_windows_cross",
+  "command": "/usr/bin/x86_64-w64-mingw32-g++  @CMakeFiles/replacer_core.dir/includes_CXX.rsp -std=c++17 -static-libgcc -static-libstdc++ -O3 -DNDEBUG -Wall -Wextra -std=gnu++17 -o CMakeFiles/replacer_core.dir/core/src/Onsets.cpp.obj -c /home/samuelburt/Documents/GitHub/Replacer/core/src/Onsets.cpp",
+  "file": "/home/samuelburt/Documents/GitHub/Replacer/core/src/Onsets.cpp"
+},
+{
+  "directory": "/home/samuelburt/Documents/GitHub/Replacer/build_windows_cross",
+  "command": "/usr/bin/x86_64-w64-mingw32-g++  @CMakeFiles/replacer_core.dir/includes_CXX.rsp -std=c++17 -static-libgcc -static-libstdc++ -O3 -DNDEBUG -Wall -Wextra -std=gnu++17 -o CMakeFiles/replacer_core.dir/core/src/Pulse.cpp.obj -c /home/samuelburt/Documents/GitHub/Replacer/core/src/Pulse.cpp",
+  "file": "/home/samuelburt/Documents/GitHub/Replacer/core/src/Pulse.cpp"
+},
+{
+  "directory": "/home/samuelburt/Documents/GitHub/Replacer/build_windows_cross",
+  "command": "/usr/bin/x86_64-w64-mingw32-g++  @CMakeFiles/replacer_core.dir/includes_CXX.rsp -std=c++17 -static-libgcc -static-libstdc++ -O3 -DNDEBUG -Wall -Wextra -std=gnu++17 -o CMakeFiles/replacer_core.dir/core/src/Analyzer.cpp.obj -c /home/samuelburt/Documents/GitHub/Replacer/core/src/Analyzer.cpp",
+  "file": "/home/samuelburt/Documents/GitHub/Replacer/core/src/Analyzer.cpp"
+},
+{
+  "directory": "/home/samuelburt/Documents/GitHub/Replacer/build_windows_cross",
+  "command": "/usr/bin/x86_64-w64-mingw32-g++  @CMakeFiles/replacer_core.dir/includes_CXX.rsp -std=c++17 -static-libgcc -static-libstdc++ -O3 -DNDEBUG -Wall -Wextra -std=gnu++17 -o CMakeFiles/replacer_core.dir/core/src/Bank.cpp.obj -c /home/samuelburt/Documents/GitHub/Replacer/core/src/Bank.cpp",
+  "file": "/home/samuelburt/Documents/GitHub/Replacer/core/src/Bank.cpp"
+},
+{
+  "directory": "/home/samuelburt/Documents/GitHub/Replacer/build_windows_cross",
+  "command": "/usr/bin/x86_64-w64-mingw32-g++  @CMakeFiles/replacer_core.dir/includes_CXX.rsp -std=c++17 -static-libgcc -static-libstdc++ -O3 -DNDEBUG -Wall -Wextra -std=gnu++17 -o CMakeFiles/replacer_core.dir/core/src/Engine.cpp.obj -c /home/samuelburt/Documents/GitHub/Replacer/core/src/Engine.cpp",
+  "file": "/home/samuelburt/Documents/GitHub/Replacer/core/src/Engine.cpp"
+},
+{
+  "directory": "/home/samuelburt/Documents/GitHub/Replacer/build_windows_cross",
+  "command": "/usr/bin/x86_64-w64-mingw32-g++  @CMakeFiles/replacer_core.dir/includes_CXX.rsp -std=c++17 -static-libgcc -static-libstdc++ -O3 -DNDEBUG -Wall -Wextra -std=gnu++17 -o CMakeFiles/replacer_core.dir/core/src/Scanner.cpp.obj -c /home/samuelburt/Documents/GitHub/Replacer/core/src/Scanner.cpp",
+  "file": "/home/samuelburt/Documents/GitHub/Replacer/core/src/Scanner.cpp"
+},
+{
+  "directory": "/home/samuelburt/Documents/GitHub/Replacer/build_windows_cross",
+  "command": "/usr/bin/x86_64-w64-mingw32-g++  @CMakeFiles/replacer_core.dir/includes_CXX.rsp -std=c++17 -static-libgcc -static-libstdc++ -O3 -DNDEBUG -Wall -Wextra -std=gnu++17 -o CMakeFiles/replacer_core.dir/core/src/Selection.cpp.obj -c /home/samuelburt/Documents/GitHub/Replacer/core/src/Selection.cpp",
+  "file": "/home/samuelburt/Documents/GitHub/Replacer/core/src/Selection.cpp"
+},
+{
+  "directory": "/home/samuelburt/Documents/GitHub/Replacer/build_windows_cross",
+  "command": "/usr/bin/x86_64-w64-mingw32-g++  @CMakeFiles/replacer_core.dir/includes_CXX.rsp -std=c++17 -static-libgcc -static-libstdc++ -O3 -DNDEBUG -Wall -Wextra -std=gnu++17 -o CMakeFiles/replacer_core.dir/core/src/BankSet.cpp.obj -c /home/samuelburt/Documents/GitHub/Replacer/core/src/BankSet.cpp",
+  "file": "/home/samuelburt/Documents/GitHub/Replacer/core/src/BankSet.cpp"
+},
+{
+  "directory": "/home/samuelburt/Documents/GitHub/Replacer/build_windows_cross",
+  "command": "/usr/bin/x86_64-w64-mingw32-g++  @CMakeFiles/replacer_core.dir/includes_CXX.rsp -std=c++17 -static-libgcc -static-libstdc++ -O3 -DNDEBUG -Wall -Wextra -std=gnu++17 -o CMakeFiles/replacer_core.dir/core/src/BankManager.cpp.obj -c /home/samuelburt/Documents/GitHub/Replacer/core/src/BankManager.cpp",
+  "file": "/home/samuelburt/Documents/GitHub/Replacer/core/src/BankManager.cpp"
+},
+{
+  "directory": "/home/samuelburt/Documents/GitHub/Replacer/build_windows_cross",
+  "command": "/usr/bin/x86_64-w64-mingw32-g++  @CMakeFiles/replacer_core.dir/includes_CXX.rsp -std=c++17 -static-libgcc -static-libstdc++ -O3 -DNDEBUG -Wall -Wextra -std=gnu++17 -o CMakeFiles/replacer_core.dir/core/src/Database.cpp.obj -c /home/samuelburt/Documents/GitHub/Replacer/core/src/Database.cpp",
+  "file": "/home/samuelburt/Documents/GitHub/Replacer/core/src/Database.cpp"
+},
+{
+  "directory": "/home/samuelburt/Documents/GitHub/Replacer/build_windows_cross",
+  "command": "/usr/bin/x86_64-w64-mingw32-g++  @CMakeFiles/replacer_core.dir/includes_CXX.rsp -std=c++17 -static-libgcc -static-libstdc++ -O3 -DNDEBUG -Wall -Wextra -std=gnu++17 -o CMakeFiles/replacer_core.dir/core/src/Relink.cpp.obj -c /home/samuelburt/Documents/GitHub/Replacer/core/src/Relink.cpp",
+  "file": "/home/samuelburt/Documents/GitHub/Replacer/core/src/Relink.cpp"
+},
+{
+  "directory": "/home/samuelburt/Documents/GitHub/Replacer/build_windows_cross",
+  "command": "/usr/bin/x86_64-w64-mingw32-g++  @CMakeFiles/replacer_cli.dir/includes_CXX.rsp -std=c++17 -static-libgcc -static-libstdc++ -O3 -DNDEBUG -std=gnu++17 -o CMakeFiles/replacer_cli.dir/cli/main.cpp.obj -c /home/samuelburt/Documents/GitHub/Replacer/cli/main.cpp",
+  "file": "/home/samuelburt/Documents/GitHub/Replacer/cli/main.cpp"
+},
+{
+  "directory": "/home/samuelburt/Documents/GitHub/Replacer/build_windows_cross",
+  "command": "/usr/bin/x86_64-w64-mingw32-g++  @CMakeFiles/replacer_tests.dir/includes_CXX.rsp -std=c++17 -static-libgcc -static-libstdc++ -O3 -DNDEBUG -std=gnu++17 -o CMakeFiles/replacer_tests.dir/tests/tests.cpp.obj -c /home/samuelburt/Documents/GitHub/Replacer/tests/tests.cpp",
+  "file": "/home/samuelburt/Documents/GitHub/Replacer/tests/tests.cpp"
+}
+]

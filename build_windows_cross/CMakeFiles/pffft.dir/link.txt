@@ -1,0 +1,2 @@
+/usr/bin/x86_64-w64-mingw32-ar qc libpffft.a CMakeFiles/pffft.dir/third_party/pffft/src/pffft.c.obj CMakeFiles/pffft.dir/third_party/pffft/src/pffft_common.c.obj
+/usr/bin/x86_64-w64-mingw32-ranlib libpffft.a

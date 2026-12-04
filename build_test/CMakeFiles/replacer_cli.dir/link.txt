@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/replacer_cli.dir/cli/main.cpp.o -o replacer_cli  libreplacer_core.a libpffft.a 
