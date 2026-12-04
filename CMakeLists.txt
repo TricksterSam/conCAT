@@ -12,7 +12,13 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_library(pffft STATIC third_party/pffft/src/pffft.c third_party/pffft/src/pffft_common.c)
 target_include_directories(pffft PUBLIC third_party/pffft/include/pffft PRIVATE third_party/pffft/src)
-target_compile_options(pffft PRIVATE -w)
+target_compile_definitions(pffft PRIVATE PFFFT_EXPORTS PFFFT_STATIC_DEFINE)
+if(MSVC OR MINGW)
+  target_compile_options(pffft PRIVATE -w /D_USE_MATH_DEFINES)
+else()
+  target_compile_options(pffft PRIVATE -w)
+endif()
+set_target_properties(pffft PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 add_library(replacer_core
     core/src/Decode.cpp
