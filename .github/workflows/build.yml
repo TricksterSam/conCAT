@@ -175,7 +175,7 @@ jobs:
           cmake -S .. -B . \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_OSX_ARCHITECTURES='arm64;x86_64' \
-            -DCMAKE_OSX_DEPLOYMENT_TARGET=10.13 \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET=10.15 \
             -DREPLACER_BUILD_TOOLS=ON
           cmake --build . -j$(sysctl -n hw.ncpu)
 
@@ -191,7 +191,7 @@ jobs:
             -DCLAP_EXT_DIR="${CLAP_EXT_DIR}" \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_OSX_ARCHITECTURES='arm64;x86_64' \
-            -DCMAKE_OSX_DEPLOYMENT_TARGET=10.13
+            -DCMAKE_OSX_DEPLOYMENT_TARGET=10.15
           cmake --build . -j$(sysctl -n hw.ncpu)
 
       - name: Upload macOS CLI artifact

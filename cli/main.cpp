@@ -79,7 +79,7 @@ static int analyze(int argc, char** argv)
     std::fprintf(stderr, "\n");
     if (!st) { std::fprintf(stderr, "error: %s\n", st.message.c_str()); return 1; }
     db.name = out.stem().string();
-    db.selectedDirs.push_back(root);
+    db.selectedDirs.push_back(root.string());
     st = saveDatabase(db, out);
     if (!st) { std::fprintf(stderr, "error: %s\n", st.message.c_str()); return 1; }
     const double wall = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
