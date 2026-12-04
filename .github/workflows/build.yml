@@ -51,6 +51,26 @@ jobs:
             build_release/libreplacer_core.a
           retention-days: 30
 
+      - name: Setup Rack SDK
+        run: |
+          cd /tmp
+          wget -q https://vcvrack.com/downloads/Rack-SDK-2.5.1-lin-x64.zip
+          unzip -q Rack-SDK-2.5.1-lin-x64.zip
+          echo "RACK_DIR=/tmp/Rack-SDK" >> $GITHUB_ENV
+
+      - name: Build Rack Plugin
+        run: |
+          cd rack
+          make RACK_DIR=${RACK_DIR} -j$(nproc)
+
+      - name: Upload Rack Plugin artifact
+        if: hashFiles('rack/dist/**') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: replacer-rack-plugin-linux
+          path: rack/dist/
+          retention-days: 30
+
   # ============================================================================
   # WINDOWS BUILD (CLI + VST3 + CLAP + Standalone)
   # ============================================================================
@@ -111,12 +131,13 @@ jobs:
         with:
           name: replacer-windows-x64-cli
           path: |
-            build_windows_release/Release/replacer_cli.exe
-            build_windows_release/Release/replacer_tests.exe
-            build_windows_release/Release/libreplacer_core.lib
+            build_windows_release/replacer_cli.exe
+            build_windows_release/replacer_tests.exe
+            build_windows_release/libreplacer_core.a
           retention-days: 30
 
       - name: Upload Windows VST3 artifact
+        if: hashFiles('plugin/build_windows_release/**/Replacer_artefacts/Release/VST3/**') != ''
         uses: actions/upload-artifact@v4
         with:
           name: replacer-windows-x64-vst3
@@ -124,6 +145,7 @@ jobs:
           retention-days: 30
 
       - name: Upload Windows CLAP artifact
+        if: hashFiles('plugin/build_windows_release/**/Replacer_artefacts/Release/CLAP/**') != ''
         uses: actions/upload-artifact@v4
         with:
           name: replacer-windows-x64-clap
@@ -131,6 +153,7 @@ jobs:
           retention-days: 30
 
       - name: Upload Windows Standalone artifact
+        if: hashFiles('plugin/build_windows_release/**/Replacer_artefacts/Release/Standalone/**') != ''
         uses: actions/upload-artifact@v4
         with:
           name: replacer-windows-x64-standalone
@@ -204,6 +227,7 @@ jobs:
           retention-days: 30
 
       - name: Upload macOS VST3 artifact
+        if: hashFiles('plugin/build_macos_release/**/Replacer_artefacts/Release/VST3/**') != ''
         uses: actions/upload-artifact@v4
         with:
           name: replacer-macos-universal-vst3
@@ -211,6 +235,7 @@ jobs:
           retention-days: 30
 
       - name: Upload macOS CLAP artifact
+        if: hashFiles('plugin/build_macos_release/**/Replacer_artefacts/Release/CLAP/**') != ''
         uses: actions/upload-artifact@v4
         with:
           name: replacer-macos-universal-clap
@@ -218,6 +243,7 @@ jobs:
           retention-days: 30
 
       - name: Upload macOS Standalone artifact
+        if: hashFiles('plugin/build_macos_release/**/Replacer_artefacts/Release/Standalone/**') != ''
         uses: actions/upload-artifact@v4
         with:
           name: replacer-macos-universal-standalone
