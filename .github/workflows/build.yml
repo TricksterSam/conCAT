@@ -68,7 +68,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          choco install cmake --no-progress -y
+          choco install cmake ninja --no-progress -y
 
       - name: Setup JUCE
         run: |
@@ -89,8 +89,8 @@ jobs:
           cmake -S .. -B . `
             -DCMAKE_BUILD_TYPE=Release `
             -DREPLACER_BUILD_TOOLS=ON `
-            -G "Visual Studio 17 2022"
-          cmake --build . --config Release -j4
+            -G "Ninja"
+          cmake --build . -j4
 
       - name: Build VST3/CLAP Plugins
         env:
@@ -103,8 +103,8 @@ jobs:
             -DJUCE_DIR="${{ env.JUCE_DIR }}" `
             -DCLAP_EXT_DIR="${{ env.CLAP_EXT_DIR }}" `
             -DCMAKE_BUILD_TYPE=Release `
-            -G "Visual Studio 17 2022"
-          cmake --build . --config Release -j4
+            -G "Ninja"
+          cmake --build . -j4
 
       - name: Upload Windows CLI artifact
         uses: actions/upload-artifact@v4

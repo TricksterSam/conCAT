@@ -9,6 +9,7 @@
 #include <cstdint>
 #include <filesystem>
 #include <vector>
+#include <algorithm>
 
 #include "replacer/Analyzer.hpp"
 #include "replacer/Bank.hpp"
