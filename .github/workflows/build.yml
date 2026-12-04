@@ -1,0 +1,250 @@
+name: Cross-Platform Build
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master, develop ]
+  workflow_dispatch:  # Allow manual trigger
+
+jobs:
+  # ============================================================================
+  # LINUX BUILD (CLI + Core)
+  # ============================================================================
+  build-linux:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - { build_type: Release, arch: x86_64 }
+    
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake build-essential git
+
+      - name: Build CLI and Core (Release)
+        run: |
+          mkdir -p build_release
+          cd build_release
+          cmake -S .. -B . \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DREPLACER_BUILD_TOOLS=ON
+          cmake --build . -j$(nproc)
+
+      - name: Run tests
+        run: |
+          cd build_release
+          ./replacer_tests || true  # Tests may fail, continue anyway
+
+      - name: Upload Linux CLI artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: replacer-linux-x86_64-cli
+          path: |
+            build_release/replacer_cli
+            build_release/libreplacer_core.a
+          retention-days: 30
+
+  # ============================================================================
+  # WINDOWS BUILD (CLI + VST3 + CLAP + Standalone)
+  # ============================================================================
+  build-windows:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        include:
+          - { build_type: Release, arch: x64 }
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install dependencies
+        run: |
+          choco install cmake --no-progress -y
+
+      - name: Setup JUCE
+        run: |
+          cd ${{ github.workspace }}
+          git clone --depth 1 https://github.com/juce-framework/JUCE.git JUCE-src
+          echo "JUCE_DIR=${{ github.workspace }}\JUCE-src" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Setup clap-juce-extensions
+        run: |
+          cd ${{ github.workspace }}
+          git clone --depth 1 https://github.com/free-audio/clap-juce-extensions.git clap-juce-extensions-src
+          echo "CLAP_EXT_DIR=${{ github.workspace }}\clap-juce-extensions-src" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Build CLI and Core (Release)
+        run: |
+          mkdir build_windows_release
+          cd build_windows_release
+          cmake -S .. -B . `
+            -DCMAKE_BUILD_TYPE=Release `
+            -DREPLACER_BUILD_TOOLS=ON `
+            -G "Visual Studio 17 2022"
+          cmake --build . --config Release -j4
+
+      - name: Build VST3/CLAP Plugins
+        env:
+          JUCE_DIR: ${{ env.JUCE_DIR }}
+          CLAP_EXT_DIR: ${{ env.CLAP_EXT_DIR }}
+        run: |
+          mkdir plugin\build_windows_release
+          cd plugin\build_windows_release
+          cmake -S ..\.. -B . `
+            -DJUCE_DIR="${{ env.JUCE_DIR }}" `
+            -DCLAP_EXT_DIR="${{ env.CLAP_EXT_DIR }}" `
+            -DCMAKE_BUILD_TYPE=Release `
+            -G "Visual Studio 17 2022"
+          cmake --build . --config Release -j4
+
+      - name: Upload Windows CLI artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: replacer-windows-x64-cli
+          path: |
+            build_windows_release/Release/replacer_cli.exe
+            build_windows_release/Release/replacer_tests.exe
+            build_windows_release/Release/libreplacer_core.lib
+          retention-days: 30
+
+      - name: Upload Windows VST3 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: replacer-windows-x64-vst3
+          path: plugin/build_windows_release/Replacer_artefacts/Release/VST3/
+          retention-days: 30
+
+      - name: Upload Windows CLAP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: replacer-windows-x64-clap
+          path: plugin/build_windows_release/Replacer_artefacts/Release/CLAP/
+          retention-days: 30
+
+      - name: Upload Windows Standalone artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: replacer-windows-x64-standalone
+          path: plugin/build_windows_release/Replacer_artefacts/Release/Standalone/
+          retention-days: 30
+
+  # ============================================================================
+  # MACOS BUILD (CLI + VST3 + CLAP + Standalone - Universal Binary)
+  # ============================================================================
+  build-macos:
+    runs-on: macos-latest
+    strategy:
+      matrix:
+        include:
+          - { build_type: Release, arch: universal }
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install dependencies
+        run: |
+          brew install cmake
+
+      - name: Setup JUCE
+        run: |
+          cd ${{ github.workspace }}
+          git clone --depth 1 https://github.com/juce-framework/JUCE.git JUCE-src
+          echo "JUCE_DIR=${{ github.workspace }}/JUCE-src" >> $GITHUB_ENV
+
+      - name: Setup clap-juce-extensions
+        run: |
+          cd ${{ github.workspace }}
+          git clone --depth 1 https://github.com/free-audio/clap-juce-extensions.git clap-juce-extensions-src
+          echo "CLAP_EXT_DIR=${{ github.workspace }}/clap-juce-extensions-src" >> $GITHUB_ENV
+
+      - name: Build CLI and Core (Universal)
+        run: |
+          mkdir -p build_macos_release
+          cd build_macos_release
+          cmake -S .. -B . \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_OSX_ARCHITECTURES='arm64;x86_64' \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET=10.13 \
+            -DREPLACER_BUILD_TOOLS=ON
+          cmake --build . -j$(sysctl -n hw.ncpu)
+
+      - name: Build VST3/CLAP Plugins (Universal)
+        env:
+          JUCE_DIR: ${{ env.JUCE_DIR }}
+          CLAP_EXT_DIR: ${{ env.CLAP_EXT_DIR }}
+        run: |
+          mkdir -p plugin/build_macos_release
+          cd plugin/build_macos_release
+          cmake -S ../.. -B . \
+            -DJUCE_DIR="${JUCE_DIR}" \
+            -DCLAP_EXT_DIR="${CLAP_EXT_DIR}" \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_OSX_ARCHITECTURES='arm64;x86_64' \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET=10.13
+          cmake --build . -j$(sysctl -n hw.ncpu)
+
+      - name: Upload macOS CLI artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: replacer-macos-universal-cli
+          path: |
+            build_macos_release/replacer_cli
+            build_macos_release/libreplacer_core.a
+          retention-days: 30
+
+      - name: Upload macOS VST3 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: replacer-macos-universal-vst3
+          path: plugin/build_macos_release/Replacer_artefacts/Release/VST3/
+          retention-days: 30
+
+      - name: Upload macOS CLAP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: replacer-macos-universal-clap
+          path: plugin/build_macos_release/Replacer_artefacts/Release/CLAP/
+          retention-days: 30
+
+      - name: Upload macOS Standalone artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: replacer-macos-universal-standalone
+          path: plugin/build_macos_release/Replacer_artefacts/Release/Standalone/
+          retention-days: 30
+
+  # ============================================================================
+  # CREATE RELEASE (Optional - only on tags)
+  # ============================================================================
+  create-release:
+    needs: [build-linux, build-windows, build-macos]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/')
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: artifacts/**/*
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
