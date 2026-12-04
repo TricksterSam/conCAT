@@ -1,1 +1,0 @@
-/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/replacer_tests.dir/tests/tests.cpp.o -o replacer_tests  libreplacer_core.a libpffft.a 

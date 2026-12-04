@@ -1,4 +1,5 @@
 build/
+build-core/
 .venv/
 __pycache__/
 *.rdb
